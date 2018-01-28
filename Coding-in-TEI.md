@@ -253,7 +253,7 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
    In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the first and last initial of the member in question preceded by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, it's a member whose information I have not yet entered into a separate file, and I will need to do so to remove the error message.
 
-## Tagging role names as references to individuals
+## Tagging roles
 
 In an instance in which a person is mentioned for having done something, but their name is not used, we can't use a `<persName>` element. Instead, we must use an `<rs>` element, which stands for "reference string." There are two scenarios in which we can expect to see this element in use:
 
