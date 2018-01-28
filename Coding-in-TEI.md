@@ -303,15 +303,14 @@ Con Promessa di aderire a Rapresentare<lb/>
    Proposals are the type of interaction we expect to see the most in the volume of minutes, and as people who are already extremely familiar with the content of the minutes, this is something you know already. Proposals always involve one member who always introduces a proposal to the floor, and it is always seconded by another member. These are the two parties that we consider in this interaction -- that is, a "proposer" and a "supporter." In our mark-up, a proposal interaction would look like the following:
 
 ```
-
-                 <seg type="proposal"><persName ref="#ms" role="proposer">il Fratello<lb/> M.
-                 <surname>Simonetti</surname></persName> Faceva la Proposta che il Sussidio<lb/> Fosse Andato       
-                    in Vigore il 1° aprile 1919<lb/> la Proposta 
-                    Vene Assecondata <persName ref="#sm"
-                     role="supporter">dal Fratello Stefano<lb/> <surname>Maffei</surname></persName>
-                  <persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>
-                  non<lb/> avendo Altre Proposte la messe all’approvazione<lb/> All’assemblea
-                  Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
+<seg type="proposal"><persName ref="#ms" role="proposer">il Fratello<lb/> M.
+<surname>Simonetti</surname></persName> Faceva la Proposta che il Sussidio<lb/> Fosse Andato       
+in Vigore il 1° aprile 1919<lb/> la Proposta 
+Vene Assecondata <persName ref="#sm"
+role="supporter">dal Fratello Stefano<lb/> <surname>Maffei</surname></persName>
+<persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>
+non<lb/> avendo Altre Proposte la messe all’approvazione<lb/> All’assemblea
+Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
 ```
 
    While we are looking at this example, take note of the culmination of much of what we've talked about already in action. We have a mixture of `<seg>`, `<persName>`, `<surname>`, and `<lb/>` elements, who all serve very particular purposes in the context of our corpus. Right now, we will focus on the `<seg>` element, though, and all that it comprises. Next, look at the `<seg>` element itself, and what its make-up is. It comprises a @type attribute that says specifically it is a proposal interaction. Any time you use the `<seg>` attribute, the computer will prompt you to write in a @type value, and you will also be provided with a very small inventory of the types of interactions we are studying. 
@@ -331,6 +330,48 @@ Con Promessa di aderire a Rapresentare<lb/>
 ```
 
    Here, the "comp" `<seg>` element will denote the transfer of funds from the Lega to a member. F. Giangranedi, as the recipient of the money, is labelled as the "target" of the interaction. Being that we want to count instances and also total funds given to individuals, we also tag the amount transferred to the target -- here, $9. The number itself will be wrapped in a `<num>` tag that is always given two values, @type and @value. The former will always have a value of "monetary" and the latter will be a value that matches the amount of money transferred (e.g. if a member is given $15.50, the @value="15.5").
+
+   **As of now, there is no other context in which the discussion of funds interests us. If account totals are given or something of the like, there is no need to tag it unless we deem so at a later point.**
+
+## Delegation of tasks or committee formations
+
+   This is a type of interaction that also fits well into the category of directional interactions, and (as you can guess) the person who most often delegates tasks to members of the Lega (if not always) is the sitting president. With delegations, there is a new attribute we will attach to the `<seg>` attribute, the @subtype. Being that there are two distinct flavors of delegation that we will look at, the @subtype comes in handy when we want to isolate one type of delegation from another. In this way, we can look at all delegations at once, or one set at a time. 
+
+   The two values the computer will accept of @subtype are "task" or "committee." Below is an example of delegation of a committee, a scenario in which the president ostensibly fields the committee himself:
+
+```
+<seg type="delegation" subtype="committee"><rs ref="#mf" role="source">Il
+Presidente</rs>Scelse un Comitato<lb/> di Ivesticazione per dare la Festa<lb/>Campestre<lb/>                  <list type="committee" subtype="festaCampestre">
+<item><persName ref="#am" role="target">
+Abramo<surname>Marsili</surname></persName></item>
+<lb/>
+<item><persName ref="#ll" role="target">Lorenzo
+<surname>Lunardici</surname></persName></item>
+<lb/>
+<item><persName ref="#sp" role="target">Santino Pasquinelli</persName></item>
+<lb/>
+<item><persName ref="#sm" role="target">Stefano
+<surname>Maffei</surname></persName></item>
+</list><lb/>E di Raportare alla Prossima Seduta<lb/> il Loro
+Operato</seg>
+```
+
+   In this example, recall the discussion on [lists](#lists). This is an example of a simple list, one that only consists of a single-tiered, unordered arrangement of participants. It is worth saying that this specific type of interaction is decidedly rare, and in the event that it does not prove to be a more significant contributor to our data set, it will soon be removed from consideration in our network analysis, especially considering the only occurrences all predictably share a source party. 
+
+## Inter-organizational interactions
+
+   Interactions between the Lega and other groups either in Pittsburgh or Italy are all catalogued in a straightforward way. Any time that a group reaches out to the Lega or vice versa, it's always an invitation, an act of charity, or a friendly gesture, and in all of those cases the interaction is directional. That is, one group invites another to an outing; donates money, time or service; or executes some other benevolent act. The group that initiates contact or performs the action is therefore the "source," while the group that receives the action is the "target." Below is one example of how this looks in the code:
+
+```
+<seg type="invite"><orgName ref="#msgm" role="source">
+la Societa M. S. Gugliermo Marconi</orgName>
+<rs ref="#legaT" role="target">ci</rs>Invio’ una Lettera di Invito al loro gran
+ballo 25 giugno 1919 - Nella Sala da Ballo</seg>
+```
+
+   Notice one thing in particular that is sticking with these organizational interactions; the @ref attribute is not initials, but rather a shortened rendition of the group's name. That said, there is no systematic way to initially log a group that appears for the first time in the minutes. Any time an `<orgName>` element takes a @ref attribute, the computer will provide a list of all the possible values. Know that, if there is no value that looks like it matches the group you find, it's probably because there is not an I.D. for that specific group quite yet. If it's brought to Zac's attention, the schema can be adjusted to include the new value. Another note, as of now, the only @type value for the element `<seg>` that properly matches with these types of interactions is "invite." As other variant inter-group interactions occur, new values will be generated to account for them.
+
+*Also, see the `<rs>` element in action!!*
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
