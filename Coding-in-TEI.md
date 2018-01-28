@@ -7,7 +7,7 @@ This is an introductory wiki for any group members interested in learning about 
 
 [GitHub](#working-with-github)
 
-[Command line](#command-line)
+[Command line](#on-the-command-line)
 
 [Putting it together](#putting-it-together)
 
@@ -241,9 +241,7 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
 ## Tagging people
 
-   When tagging names of individuals in the text, aside from a few minor quirks, the process is simple and straightforward. Each and every instance in which a name is mentioned at any point in the minutes, they receive one tag: `<persName>`. This tag is probably used the very most, and it has several attributes attached to it (of which one special one is discussed [below](#tagging-interactions)).
-
-    You've seen a few examples of the `<persName>` element in action by now, but to be perfectly explicit, here are two different examples below:
+   When tagging names of individuals in the text, aside from a few minor quirks, the process is simple and straightforward. Each and every instance in which a name is mentioned at any point in the minutes, they receive one tag: `<persName>`. This tag is probably used the very most, and it has several attributes attached to it (of which one special one is discussed [below](#tagging-interactions)). You've seen a few examples of the `<persName>` element in action by now, but to be perfectly explicit, here are two different examples below:
 
    `<persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>`
 
@@ -372,6 +370,12 @@ ballo 25 giugno 1919 - Nella Sala da Ballo</seg>
    Notice one thing in particular that is sticking with these organizational interactions; the @ref attribute is not initials, but rather a shortened rendition of the group's name. That said, there is no systematic way to initially log a group that appears for the first time in the minutes. Any time an `<orgName>` element takes a @ref attribute, the computer will provide a list of all the possible values. Know that, if there is no value that looks like it matches the group you find, it's probably because there is not an I.D. for that specific group quite yet. If it's brought to Zac's attention, the schema can be adjusted to include the new value. Another note, as of now, the only @type value for the element `<seg>` that properly matches with these types of interactions is "invite." As other variant inter-group interactions occur, new values will be generated to account for them.
 
 *Also, see the `<rs>` element in action!!*
+
+# Working with GitHub
+
+# On the command line
+
+# Putting it together
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
