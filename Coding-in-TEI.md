@@ -9,8 +9,6 @@ This is an introductory wiki for any group members interested in learning about 
 
 [Command line](#on-the-command-line)
 
-[Putting it together](#putting-it-together)
-
 If you have any questions, there are great tools available on the site for troubleshooting and discussion, which are discussed in the section on GitHub!
 
    **Note**: To run the programs we talk about here, you will need to download `<oXygen/>` and Git Bash (the latter is discussed in more length [with the command line](#on-the-command-line)). If you email me personally, I can happily provide you with the free license that you need to complete your installation of the software. 
