@@ -178,9 +178,9 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 <list type="absent">
    <item><roleName type="officer">a Curatori</roleName>
      <list>
-       <item><persName ref="#cs">Carlo <surname>Silvione</surname></persName></item><lb/>
-       <item><persName ref="#eb">Eugenio <surname>Bertoni</surname></persName></item>
-       <item><persName ref="#am">Abramo <surname>Marsili</surname></persName></item>
+       <item><persName ref="#silvionec">Carlo <surname>Silvione</surname></persName></item><lb/>
+       <item><persName ref="#bertonie">Eugenio <surname>Bertoni</surname></persName></item>
+       <item><persName ref="#marsilia">Abramo <surname>Marsili</surname></persName></item>
      </list>
    </item>
 </list>
@@ -195,18 +195,18 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
 ```
 <list type="absent">
-   <item><persName ref="#af">Guardia Sala name here</persName></item><lb/>
+   <item><persName ref="#fontanaa">Guardia Sala name here</persName></item><lb/>
    <item><roleName type="officer">a Curatori</roleName>
      <list>
-       <item><persName ref="#cs">Carlo <surname>Silvione</surname></persName></item><lb/>
-       <item><persName ref="#eb">Eugenio <surname>Bertoni</surname></persName></item>
-       <item><persName ref="#am">Abramo <surname>Marsili</surname></persName></item>
+       <item><persName ref="#silvionec">Carlo <surname>Silvione</surname></persName></item><lb/>
+       <item><persName ref="#bertnoie">Eugenio <surname>Bertoni</surname></persName></item>
+       <item><persName ref="#marsilia">Abramo <surname>Marsili</surname></persName></item>
      </list>
    </item>
    <item><roleName type="officer">Ufficiali Sanitari</roleName>
      <list>
-       <item><persName ref="#bd">Member name here</persName></item><lb/>
-       <item><persName ref="#bd">Member name here</persName></item>
+       <item><persName ref="#lastNamef">Member name here</persName></item><lb/>
+       <item><persName ref="#lastNamef">Member name here</persName></item>
 </list>
 ``` 
 
@@ -243,13 +243,13 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
    When tagging names of individuals in the text, aside from a few minor quirks, the process is simple and straightforward. Each and every instance in which a name is mentioned at any point in the minutes, they receive one tag: `<persName>`. This tag is probably used the very most, and it has several attributes attached to it (of which one special one is discussed [below](#tagging-interactions)). You've seen a few examples of the `<persName>` element in action by now, but to be perfectly explicit, here are two different examples below:
 
-   `<persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>`
+   `<persName ref="#fredianim">Il Presidente Muzio <surname>Frediani</surname></persName>`
 
-   `<persName ref="#ms">dal fratello Mike <surname>Simonetti</surname></persName>`
+   `<persName ref="#simonettim">dal fratello Mike <surname>Simonetti</surname></persName>`
 
    In both examples, the name of their office or position in the society is considered part of their name. **All articles are included in this, even articulated ones**, at least for now. That is a coding decision that was made earlier on for consistency's sake, because it was agreed that either all or none of the articles should be included in the name. If this convention is a point of contention, we can have subsequent discussion on whether or not to include the article/role name in the `<persName>` element. 
 
-   In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the first and last initial of the member in question preceded by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, it's a member whose information I have not yet entered into a separate file, and I will need to do so to remove the error message.
+   In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the person's entire last name followed by their first initial, preceded entirely by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, check to see if it's a member who shares both a last name and first initial with another member (we have at least a handful of those). If none of those are the problem, then it's a member whose information I have not yet entered into a separate file, and I will need to do so to remove the error message.
 
 ## Tagging roles
 
@@ -258,11 +258,11 @@ In an instance in which a person is mentioned for having done something, but the
    1. A sentence that uses a verb without an explicitly stated subject (always because the agent is introduced just before, most often the president)
    2. A sentence that references a person just by title, rather than by title and name. There are examples of both just below:
 
-`quindi <rs ref="#mf">Ordinò</rs> L’Appello Nominale`
+`quindi <rs ref="#fredianim">Ordinò</rs> L’Appello Nominale`
 
-`<rs ref="#mf">Il Presidente</rs> Ordino la lettura Processo`
+`<rs ref="#fredianim">Il Presidente</rs> Ordino la lettura Processo`
 
-   In both examples, Muzio Frediani is being referenced, and he is associated to the `<rs>` element by the @ref attribute whose value contains his initials. Being that Italian is a pro-drop language, the former example is something that is sometimes seen, although the second example is more common. In every single case, you will know exactly who is being referenced. All things be told, this element may account for 5% of all instances in which we tag a person in the text; `<persName>` is much much more common.
+   In both examples, Muzio Frediani is being referenced, and he is associated to the `<rs>` element by the @ref attribute whose value contains his last name and first initial. Being that Italian is a pro-drop language, the former example is something that is sometimes seen, although the second example is more common. In every single case, you will know exactly who is being referenced. All things be told, this element may account for 5% of all instances in which we tag a person in the text; `<persName>` is much much more common.
 
 There may also be cases in which the `<rs>` is used to reference a group, almost always the Lega. See [below](#tagging-interactions) for further explanation.
 
@@ -301,12 +301,12 @@ Con Promessa di aderire a Rapresentare<lb/>
    Proposals are the type of interaction we expect to see the most in the volume of minutes, and as people who are already extremely familiar with the content of the minutes, this is something you know already. Proposals always involve one member who always introduces a proposal to the floor, and it is always seconded by another member. These are the two parties that we consider in this interaction -- that is, a "proposer" and a "supporter." In our mark-up, a proposal interaction would look like the following:
 
 ```
-<seg type="proposal"><persName ref="#ms" role="proposer">il Fratello<lb/> M.
+<seg type="proposal"><persName ref="#simonettim" role="proposer">il Fratello<lb/> M.
 <surname>Simonetti</surname></persName> Faceva la Proposta che il Sussidio<lb/> Fosse Andato       
 in Vigore il 1° aprile 1919<lb/> la Proposta 
-Vene Assecondata <persName ref="#sm"
+Vene Assecondata <persName ref="#maffeis"
 role="supporter">dal Fratello Stefano<lb/> <surname>Maffei</surname></persName>
-<persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>
+<persName ref="#fredianim">Il Presidente Muzio <surname>Frediani</surname></persName>
 non<lb/> avendo Altre Proposte la messe all’approvazione<lb/> All’assemblea
 Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
 ```
@@ -322,7 +322,7 @@ Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
    This interaction can be very cleanly defined as a directional one, because it involves money being transferred from one party to another. Considering that we consider directional interactions to comprise a "source" and a "target," we will name the party who gives the money as the "source" and the party who receives the money as the "target." Naturally, the Lega will likely be the exclusive "source" in this interaction. An interest in this interaction is to whom the Lega has given its money in the organization, to whom its given the most money, and to whom its given the most frequently (if anyone). Being that money is often given to members without explicitly saying "from the Lega," **the "source" in this interaction will always be inferred unless another party gives monetary compensation for some reason**. This interaction does not appear too frequently, and in every instance thus far the Lega has been the exclusive source party. This is an example of a monetary compensation interaction, which deals with members being too sick to work (the most common example):
 
 ```
-<seg type="comp"><persName ref="#fg" role="source">F.
+<seg type="comp"><persName ref="#giangranedif" role="source">F.
 <surname>Giangranedi</surname></persName> Nove giorni di Malatea 
 <num type="monetary" value="9">$9.00</num></seg>
 ```
@@ -338,17 +338,17 @@ Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
    The two values the computer will accept of @subtype are "task" or "committee." Below is an example of delegation of a committee, a scenario in which the president ostensibly fields the committee himself:
 
 ```
-<seg type="delegation" subtype="committee"><rs ref="#mf" role="source">Il
+<seg type="delegation" subtype="committee"><rs ref="#fredianim" role="source">Il
 Presidente</rs>Scelse un Comitato<lb/> di Ivesticazione per dare la Festa<lb/>Campestre<lb/>                  <list type="committee" subtype="festaCampestre">
-<item><persName ref="#am" role="target">
+<item><persName ref="#marsilia" role="target">
 Abramo<surname>Marsili</surname></persName></item>
 <lb/>
-<item><persName ref="#ll" role="target">Lorenzo
+<item><persName ref="#lunardicil" role="target">Lorenzo
 <surname>Lunardici</surname></persName></item>
 <lb/>
-<item><persName ref="#sp" role="target">Santino Pasquinelli</persName></item>
+<item><persName ref="#pasquinellis" role="target">Santino Pasquinelli</persName></item>
 <lb/>
-<item><persName ref="#sm" role="target">Stefano
+<item><persName ref="#maffeis" role="target">Stefano
 <surname>Maffei</surname></persName></item>
 </list><lb/>E di Raportare alla Prossima Seduta<lb/> il Loro
 Operato</seg>
