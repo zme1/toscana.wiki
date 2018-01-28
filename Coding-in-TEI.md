@@ -13,9 +13,11 @@ This is an introductory wiki for any group members interested in learning about 
 
 If you have any questions, there are great tools available on the site for troubleshooting and discussion, which are discussed in the section on GitHub!
 
+   **Note**: To run the programs we talk about here, you will need to download `<oXygen/>` and Git Bash (the latter is discussed in more length [with the command line](#on-the-command-line)). If you email me personally, I can happily provide you with the free license that you need to complete your installation of the software. 
+
 ## What is XML?
 
-To begin, we should talk about the TEI and how it is used for this project to help generate network analysis graphs. But first, we will explain what is being done to these texts, and why. As you know, we are working in the TEI primarily to prepare the text for a network analysis of interactions that take place between members of the Lega and those in the Pittsburgh area. In order to do that, we must first tell the computer (with the help of TEI) what exactly we want it to extract from our text. The minutes are full of text that are not directly important to our research, so we need to isolate things that are interesting to us so that the computer can easily find it later. Here, by "isolate," we mean mark-up. We have our first example of mark-up below.
+To begin, we should talk about the TEI and how it is used for this project to help generate network analysis graphs. But first, we will explain what is being done to these texts, and why. As you know, we are working in the TEI primarily to prepare the text for a network analysis of interactions that take place between members of the Lega and those in the Pittsburgh area. In order to do that, we must first tell the computer (with the help of XML) what exactly we want it to extract from our text. The minutes are full of text that are not directly important to our research, so we need to isolate things that are interesting to us so that the computer can easily find it later. Here, by "isolate," we mean mark-up. We have our first example of mark-up below.
 
    `<example>I am mark-up.</example>`
 
@@ -372,10 +374,44 @@ ballo 25 giugno 1919 - Nella Sala da Ballo</seg>
 *Also, see the `<rs>` element in action!!*
 
 # Working with GitHub
+## [back to the top](#welcome-all)
+   GitHub is the social coding website on which all files related to the network analysis and site development are hosted. As you probably noticed, it's also the site where we are right now! There are some key terms to know when discussing GitHub that relate to important features, of which we use many!
+
+   First, if GitHub is a social network, then the "profile" for our project is called its **repository**. The repository is where we are right now; as you can see in the menu bar along the top, it contains our *code*, *issues* (or questions, comments, problems, etc.), *projects*, and *wikis*. Although it has other tabs, these are the ones that interest us the most right now. Each tab has its own distinct function that is, in one way or another, very important to development, sustainability, or communication regarding our project development. 
+
+## Code
+
+   This is the area of the repository that holds all the files, images, documents, and other materials for our project development. When you actually work on the project, all components of that work will be from this area of our repo. If you look at it now, you'll see a handful of different directories that point to various file types in the collection. In other words, when you "push" and "pull" for project development (as you'll learn when you read on working in the Command Line), it here where all that activity actually takes place. I.e., this portion of the repo is what is made visible on your local desktop once you begin your work. More on that later.
+
+## Issues
+ 
+   The Issues tab is the area of the repo that we use to ask questions, make suggestions, or address problems in our code. If you go there now, there are probably a handful of open Issues that pop up on the screen. We use the term "open Issue" to refer to an Issue that is yet to be resolved. If a problem is still unaddressed, a question still unanswered, the Issue will remain open until a member closes it after it's resolved. Once it is resolved, or "closed," it disappears from the splash page and is archived into the Issues directory. It doesn't disappear forever; it simply is hidden from view so as to not clutter the Issues board and obscure other Issues still need to be addressed. 
+
+   Once you make an issue, you are able to attach labels, assign members, or perform a handful of other customizations to the Issue itself. That way, if you label your Issue as a "question" it obviously is very clear as to the hopes that the Issue will result in a question being answered. It can also interact to some degree with our Projects tab, which we will discuss in a moment briefly, and again in person if need be. 
+
+## Projects
+
+   Our Projects tab is especially useful, because its interface allows us to create tasks, toggle their status, and work together accordingly. You'll see that there are four columns: to do, in progress, impeded, and done. They all work together to let us see what we need to complete, what's in progress, where we are stuck, and what we've accomplished. It plots our progress in an extremely helpful way that can bolster our project organization if used and updated regularly. 
+
+   Another strong feature of the Project tab is its ability to interact with the Issues board. With the type of Project interface we are using, by clicking the three dots on the corner of a card, you can convert the card to an Issue, and it will ping any group member who has notifications set to "on" for the repo. At that point, we can comment on the thread and discuss the issue at hand; once it is resolved, it will be closed! Yay!
+
+   Notice that we can also potentially use the Projects tab to insert other group member projects. Although different subsidiary projects aren't directly using this site, we could potentially integrate a Translation, biographical, or GIS Project for the sake of project connectivity. 
 
 # On the command line
+## [back to the top](#welcome-all)
 
-# Putting it together
+   The command line is, in effect, a bridge between your computer and our repository on GitHub. Although it may be overwhelmingly tempting to simply develop the code inside GitHub, there are a host of reasons why this is poor practice. For example, the validator (the green square that turns red and angry when you muck the code) that is crucial for sustainable development in `<oXygen/>` is not available when developing directly in GitHub, so any error that is produced in the code will go unnoticed until the file is properly pulled and open in `<oXygen/>`.
+
+   A rather extensive and dense [introduction](http://dh.newtfire.org/explainGitShell.html) was written for instruction in the DH courses at Pitt, and it has plenty of image examples, specific guidelines, and other helpful features that can help ensure that you successfully orient yourself with Git Bash. To save myself from even more excessive writing on this wiki page, I encourage you to read the beginning of the tutorial linked above, until you finish the portion called "Downloading Git Shell." Please do read the rest of this portion of the wiki before starting that reading, though. All in all, these first portions of the introduction are directly relevant to us, for they cover creating GitHub accounts and basic terminologies to know when interacting with the command line. 
+
+   If you have time, read also on "Cloning the repository" further down in the introduction. This is where the material becomes especially daunting, so don't panic if you don't understand the material well or even at all! Some stuff to try to remember any time you work with Git Bash:
+
+   * Like `<oXygen/>`, your computer is formatted in a hierarchy, with a root node that contains children node that descend all the way down to individual files. Learning to navigate and sustain this hierarchy is of highest importance when learning Git Bash. Thankfully, when learning through collaboration, it is less daunting. 
+   * Since your computer is, in effect, a network of nested folders, files, and media, keeping your working machine clean also helps to more quickly and effectively learn Git Bash. Keep your files in a place that is easily identifiable and quickly accessible. My Desktop is usually kept very tidy, so I like to keep my files there. It's all a matter of preference, though. We can discuss this later as well. 
+
+While it may be tempting to bypass this interface entirely and either copy and paste into Microsoft Word or work directly in the GitHub remote files, **it's imperative that you do not do either of those things**. I would be happy to help tease out any problems and confusion you're experiencing, but it requires the proper use of the interfaces optimized for this type of project development. 
+
+   
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
