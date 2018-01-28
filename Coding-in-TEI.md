@@ -46,7 +46,7 @@ To begin, we should talk about the TEI and how it is used for this project to he
 
    Here, we tagged the verb in the sentence, both the finite verb and the participle. Notice that, while `<participle>` begins before `<verb>` closes (because we consider part of the verb phrase), `<participle>` closes after `<verb>`! This disrupts the hierarchical programming of XML and is what we call a well-formedness violation. In order to have a functional XML document, we can never violate this well-formedness principle. A document is well-formed if it contains a root element that holds *all* other elements, and if all the elements are properly nested within each other.
 
-   **A note on well-formedness**: When you operate in XML and violate a well-formedness principle (or your document fails validation, which we discuss [below](#schema-link-here), the normally green box will turn red instantly, letting you know that your code is broken. It will also give you a red squiggly line in the area where the area occurs along with a generally unhelpful error message. If the little box in the corner is green, we are happy!!!!
+   ### **A note on well-formedness**: When you operate in XML and violate a well-formedness principle (or your document fails validation), the normally green box will turn red instantly, letting you know that your code is broken. It will also give you a red squiggly line in the area where the area occurs along with a generally unhelpful error message. If the little box in the corner is green, we are happy!!!!
 
 
 
@@ -280,6 +280,57 @@ Con Promessa di aderire a Rapresentare<lb/>
    The `<orgName>` element functions exactly like the `<persName>` element; it surrounds the entire name, and the @ref attribute has a value that points directly to which organization is mentioned at that point in time.
 
 ## Tagging interactions
+
+   As was stated earlier in the tutorial, the element used to indicate interactions is by far the most important in consideration of what we plan to mine with the information we embed into the mark-up. Thankfully, it is not too difficult to identify a situation in which we will use one. There are four different types of interactions we will be mapping, and they all take the same exact element name, `<seg>`, which stands for segment. This element falls among the more broadly general TEI elements, and we are able to manipulate it to fit our purposes rather well. Since we will be identifying four different types of interactions with the same **element**, that means we will be using **attributes** to make the incredibly important distinctions between which directions are which. First, though, we will talk about the general idea behind the methodology of tagging interactions in the way in which we are.
+
+### Directional vs. non-directional interactions
+
+   When we think about an interaction between two people or two groups, we must also consider how the nature of the interaction influences how we process them computationally. When two people have a casual conversation, the people can probably be considered to have participated in equal capacities in the interaction and in indistinguishable ways; it's what we would call a non-directional interaction. What if we had an interaction in which a professor tutored a student on a tricky concept during office hours. An interaction like that does not carry the same implications for both participants, because one party is performing an entirely different action in the context of that interaction. In a non-directional interaction, we simply have *participants*, who both share or experience an interaction in similar ways. Conversely, in a directional interaction, we have the *source* (in our example, the professor doing the tutoring) and the *target* (the student who is receiving additional instruction). These fundamentally different roles must be recorded if we are to accurately assess the nature of the interaction itself.
+
+### Interactions of interest in our project
+
+   Of all the different interactions that transpire in the meeting logs, we are interested only in four interactions. They are the following:
+
+   * [Proposals](#proposals)
+   * [Monetary compensation](#monetary-compensation)
+   * [Delegation of tasks or committee formations](#delegation-of-tasks-or-committee-formations)
+   * [Inter-organizational interactions](#inter-organizational-interactions)
+
+   Each of these interactions has a prototypical format, and they have little structural variation in the minutes (thanks to the formulaic writing style of those who take minutes). Most of the interactions we log are directional, with the soft-exception being proposals, for reasons we will discuss in more length below.
+
+## Proposals
+
+   Proposals are the type of interaction we expect to see the most in the volume of minutes, and as people who are already extremely familiar with the content of the minutes, this is something you know already. Proposals always involve one member who always introduces a proposal to the floor, and it is always seconded by another member. These are the two parties that we consider in this interaction -- that is, a "proposer" and a "supporter." In our mark-up, a proposal interaction would look like the following:
+
+```
+
+                 <seg type="proposal"><persName ref="#ms" role="proposer">il Fratello<lb/> M.
+                 <surname>Simonetti</surname></persName> Faceva la Proposta che il Sussidio<lb/> Fosse Andato       
+                    in Vigore il 1° aprile 1919<lb/> la Proposta 
+                    Vene Assecondata <persName ref="#sm"
+                     role="supporter">dal Fratello Stefano<lb/> <surname>Maffei</surname></persName>
+                  <persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>
+                  non<lb/> avendo Altre Proposte la messe all’approvazione<lb/> All’assemblea
+                  Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
+```
+
+   While we are looking at this example, take note of the culmination of much of what we've talked about already in action. We have a mixture of `<seg>`, `<persName>`, `<surname>`, and `<lb/>` elements, who all serve very particular purposes in the context of our corpus. Right now, we will focus on the `<seg>` element, though, and all that it comprises. Next, look at the `<seg>` element itself, and what its make-up is. It comprises a @type attribute that says specifically it is a proposal interaction. Any time you use the `<seg>` attribute, the computer will prompt you to write in a @type value, and you will also be provided with a very small inventory of the types of interactions we are studying. 
+
+   Notice first the extent of the wrapper tag; in each of these proposal interactions, we will place the start tag at the very beginning of the whole phrase. It will nearly always begin in the same fashion, and even if it doesn't begin exactly like that, just start at the beginning of the phrase, wherever it is. It also extends to envelop the entirety of the proposal, including its approval by the assembly (which it literally always is; the Lega is almost humorously supportive of one another). In each and every proposal, this will be the extent to which we wrap it.
+
+   Next, look at how each individual is identified as a participant in the interaction. The person who makes the proposal will **always** be given the @role value of "proposer," whereas he who seconds the proposal will be labelled as a "supporter." This interaction in particular is the most ambiguous in nature; it doesn't cleanly identify as a directional or non-directional interaction. One person makes a general proposal, and the other contributes his support of his fellow member. This is a particular interaction to look at in that it has its own specific set of @role values, which are distinctly different than any of those used for other interactions.
+
+   ## Monetary compensation
+
+   This interaction can be very cleanly defined as a directional one, because it involves money being transferred from one party to another. Considering that we consider directional interactions to comprise a "source" and a "target," we will name the party who gives the money as the "source" and the party who receives the money as the "target." Naturally, the Lega will likely be the exclusive "source" in this interaction. An interest in this interaction is to whom the Lega has given its money in the organization, to whom its given the most money, and to whom its given the most frequently (if anyone). Being that money is often given to members without explicitly saying "from the Lega," **the "source" in this interaction will always be inferred unless another party gives monetary compensation for some reason**. This interaction does not appear too frequently, and in every instance thus far the Lega has been the exclusive source party. This is an example of a monetary compensation interaction, which deals with members being too sick to work (the most common example):
+
+```
+<seg type="comp"><persName ref="#fg" role="source">F.
+<surname>Giangranedi</surname></persName> Nove giorni di Malatea 
+<num type="monetary" value="9">$9.00</num></seg>
+```
+
+   Here, the "comp" `<seg>` element will denote the transfer of funds from the Lega to a member. F. Giangranedi, as the recipient of the money, is labelled as the "target" of the interaction. Being that we want to count instances and also total funds given to individuals, we also tag the amount transferred to the target -- here, $9. The number itself will be wrapped in a `<num>` tag that is always given two values, @type and @value. The former will always have a value of "monetary" and the latter will be a value that matches the amount of money transferred (e.g. if a member is given $15.50, the @value="15.5").
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
