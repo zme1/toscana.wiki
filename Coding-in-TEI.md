@@ -84,6 +84,8 @@ To begin, we should talk about the TEI and how it is used for this project to he
 
 # Coding our Lega minutes in TEI 
 ### ( [back to the top](#welcome-all) )
+### [Tagging with structural elements](#structural-elements)
+### [Tagging with content-based elements](#content-based-elements)
 
    TEI (or the Text Encoding Initiative) is itself an ongoing and open-source digital humanities project, which is employed by Digital Humanists around the globe for performing computational analysis on digital texts. The parameters of the TEI are pretty flexible, and easily customizable, while serving as an established vocabulary of about 570 element names (of which we use less than 25 in total) from which DH researchers can mine specific elements of interest. Instead of us inventing an entirely new tagging system from scratch, we instead rely on the well-developed and extensively thorough TEI network of elements to provide us with elements to use. What exactly are we tagging?
 
@@ -97,8 +99,9 @@ To begin, we should talk about the TEI and how it is used for this project to he
   
    Or [click here](#content-based-elements) to skip to the content-based elements
 
-## Structural Elements
-### New pages
+# Structural Elements
+### ( [back to the top](#welcome-all) )
+## New pages
 
    We are identifying new pages of text so that we can hopefully associate the scanned pages with our web-rendered transcriptions later on. As we already decided, new pages are formatted with the number between square brackets at the beginning of the page. In our code, we write in what is called an **empty element** to demarcate that. While most of the elements we use will contain some sort of information, there are two elements in specific that contain none, and this is one of them. In the context of our project, this is what the first type of empty element will look like:
 
@@ -109,7 +112,7 @@ To begin, we should talk about the TEI and how it is used for this project to he
 
    This is a "page beginning", or pb element, that carries a mandatory @n, or number, attribute whose value matches the number of the page we are on. As an element, it strictly serves as a milestone element to let us know when a successive page is beginning and the previous one is ending. For this reason, it is empty. Notice how this element is different than all the other ones we've used in our examples. It's only a single tag, with no matching end-tag. Instead of an end-tag, we put a slash at the end of the tag to let the computer know that it is empty.
 
-### Line breaks
+## Line breaks
 
    The only other empty element we will be dealing with in our project is the `<lb/>`, or line break element. This is the element that will be responsible for making sure that the lines end in our digital text in the same place that they do in the original scanned manuscripts. Unfortunately, this is the only way to easily do that, but it makes the text look slightly more jumbled and confusing. If the <lb/> element were the only one present in a block of text, it would look like this:
 
@@ -124,7 +127,7 @@ all’assemblea e viene aprovato Come e Scritto.<lb/>
    This line break element can be a little tricky, since much of what we discussed about elements, hierarchies, nesting, etc. does not apply to it for reasons we can discuss in person. An empty element like `<lb/>` can appear literally anywhere in our document, so we can always place it where the line ends in the original manuscript without ever experiencing a well-formedness problem. As long as we do it carefully, we will ultimately be able to accurately render our transcriptions online in the same format as they appear in the original logs. 
 
 
-### Strikethroughs
+## Strikethroughs
 
    In our transcriptions that appear on the drive, we added a form of rudimentary tagging to the document to make this part of our job easier without needing to back reference the original scans. At any point that there is a word or phrase that is axed with a single strikethrough we wrote it as such:
 
@@ -136,7 +139,7 @@ all’assemblea e viene aprovato Come e Scritto.<lb/>
 
    Here, we use the `<del>` element, which stands for "deletion" and a @rend attribute that stands for rendering. You can probably guess what the attribute value means. The sum of these three components result in a descriptive element that tells us exactly what was "deleted" from the text and how we know that. This is a quintessential example of descriptive mark-up. These moments are easy to find once they are imported into XML from Google Drive by virtue of the formatting we already performed on them.
 
-### Margins
+## Margins
 
    Another great example of truly descriptive mark-up is the tagging we do to identify writing that is written in on a margin of the line, away from the rest of the text. Similar to the strikethrough, we are surrounding any text that appears in a margin as the following:
 
@@ -148,7 +151,7 @@ all’assemblea e viene aprovato Come e Scritto.<lb/>
 
    As was the case with `<del>`, this element very effectively describes to the computer that the original writing had *added* supplemental text in the *margin* of the original page, and we will do something interesting to it later. 
 
-### Lists
+## Lists
 
    There are specific moments in which the element `<list>` in particular can be kind of confusing, so let's start with something that will help conceptualize some of the convolution attached to it.
 
@@ -211,7 +214,7 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
    A quick word on the formatting -- we reformatted this list to make the hierarchies more visible, but this is not quite how the lists will be automatically reformatted by XML. The concepts will still be the same, but the final product may look different in the program. 
 
-### The End of meeting blurb
+## The End of meeting blurb
 
    This is an easier portion of the file to tag structurally, and it simply comprises of a `<closer>` tag that indicates when the meeting is coming to an end. As people who are already plenty familiar with the texts, the end is almost entirely invariable, and it (obviously) appears at the very same point every meeting -- the end. With other mark-up included, this is what the closer will look like:
 
@@ -231,13 +234,52 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
    This portion of the tagging is where most of our interesting data will come from. We add the structural tags simply to help us process the document, but the content-based elements will contain information that is crucial to the analyses we hope to perform on the document, specifically regarding how members interact with each other and with groups from the community. There are a handful of different elements that are important to us, and they identify the following:
 
  * People's [names](#tagging-people) as they appear in the minute logs
+ * [References](#tagging-role-names-as-references-to-individuals) made about a person without using their name
  * People's [roles](#tagging-roles) as needed in specific contexts
- * [References](#tagging-rolenames-as-references-to-individuals) made about a person without using their name
  * The names of any [groups or organizations](#tagging-groups-and-organizations) mentioned in the text
  * [Interactions](#tagging-interactions) between individuals or groups in a handful of different ways (**the most important element of them all**)
 
 ## Tagging people
 
-   When tagging names of individuals in the text, aside from a few minor quirks, the process is simple and straightforward. Each and every instance in which a name is mentioned at any point in the minutes, they receive one tag: `<persName>`. This tag is probably used the very most, and it has several attributes attached to it (of which one special one is discussed [below](#tagging-interactions)). 
+   When tagging names of individuals in the text, aside from a few minor quirks, the process is simple and straightforward. Each and every instance in which a name is mentioned at any point in the minutes, they receive one tag: `<persName>`. This tag is probably used the very most, and it has several attributes attached to it (of which one special one is discussed [below](#tagging-interactions)).
 
- ### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
+    You've seen a few examples of the `<persName>` element in action by now, but to be perfectly explicit, here are two different examples below:
+
+   `<persName ref="#mf">Il Presidente Muzio <surname>Frediani</surname></persName>`
+
+   `<persName ref="#ms">dal fratello Mike <surname>Simonetti</surname></persName>`
+
+   In both examples, the name of their office or position in the society is considered part of their name. **All articles are included in this, even articulated ones**, at least for now. That is a coding decision that was made earlier on for consistency's sake, because it was agreed that either all or none of the articles should be included in the name. If this convention is a point of contention, we can have subsequent discussion on whether or not to include the article/role name in the `<persName>` element. 
+
+   In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the first and last initial of the member in question preceded by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, it's a member whose information I have not yet entered into a separate file, and I will need to do so to remove the error message.
+
+## Tagging role names as references to individuals
+
+In an instance in which a person is mentioned for having done something, but their name is not used, we can't use a `<persName>` element. Instead, we must use an `<rs>` element, which stands for "reference string." There are two scenarios in which we can expect to see this element in use:
+
+   1. A sentence that uses a verb without an explicitly stated subject (always because the agent is introduced just before, most often the president)
+   2. A sentence that references a person just by title, rather than by title and name. There are examples of both just below:
+
+`quindi <rs ref="#mf">Ordinò</rs> L’Appello Nominale`
+
+`<rs ref="#mf">Il Presidente</rs> Ordino la lettura Processo`
+
+   In both examples, Muzio Frediani is being referenced, and he is associated to the `<rs>` element by the @ref attribute whose value contains his initials. Being that Italian is a pro-drop language, the former example is something that is sometimes seen, although the second example is more common. In every single case, you will know exactly who is being referenced. All things be told, this element may account for 5% of all instances in which we tag a person in the text; `<persName>` is much much more common.
+
+There may also be cases in which the `<rs>` is used to reference a group, almost always the Lega. See [below](#tagging-interactions) for further explanation.
+
+## Tagging groups and organizations
+
+   This tagging strategy is incredibly similar to that for tagging people; instead of a `<persName>` element, however, we use an `<orgName>` element. The conditions of attribute use are the exact same, except instead of the initials preceded by the pound sign, it will be a shortened version of the organizations name. The example for the Lega Toscana is the following:
+
+```
+Con Promessa di aderire a Rapresentare<lb/>
+<orgName ref="#legaT">la Lega Toscana</orgName>in quella Sera<lb/>
+```
+
+   The `<orgName>` element functions exactly like the `<persName>` element; it surrounds the entire name, and the @ref attribute has a value that points directly to which organization is mentioned at that point in time.
+
+## Tagging interactions
+
+ #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
+#### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding this wiki page.
