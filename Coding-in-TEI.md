@@ -1,5 +1,5 @@
 # Welcome all!
-This is an introductory wiki for any group members interested in learning about coding in TEI, specifically for the purposes of performing social network analyses and related operations with our primary material, Lega meeting minute logs. The components of this tutorial are written specifically for research on this subject. See below for shortcuts to specific portions of the introduction:
+This is an introductory wiki for any group members interested in learning about coding in XML, specifically for the purposes of performing social network analyses and related operations with our primary material, Lega meeting minute logs. The components of this tutorial are written specifically for research on this subject. See below for shortcuts to specific portions of the introduction:
 
 [Introduction to XML](#what-is-xml)
 
@@ -15,7 +15,7 @@ If you have any questions, there are great tools available on the site for troub
 
 ## What is XML?
 
-To begin, we should talk about the TEI and how it is used for this project to help generate network analysis graphs. But first, we will explain what is being done to these texts, and why. As you know, we are working in the TEI primarily to prepare the text for a network analysis of interactions that take place between members of the Lega and those in the Pittsburgh area. In order to do that, we must first tell the computer (with the help of XML) what exactly we want it to extract from our text. The minutes are full of text that are not directly important to our research, so we need to isolate things that are interesting to us so that the computer can easily find it later. Here, by "isolate," we mean mark-up. We have our first example of mark-up below.
+To begin, we should talk about XML and how it is used for this project to help generate network analysis graphs. But first, we will explain what is being done to these texts, and why. As you know, we are working with XML primarily to prepare the text for a network analysis of interactions that take place between members of the Lega and those in the Pittsburgh area. In order to do that, we must first tell the computer (with the help of XML) what exactly we want it to extract from our text. The minutes are full of text that are not directly important to our research, so we need to isolate things that are interesting to us so that the computer can easily find it later. Here, by "isolate," we mean mark-up. We have our first example of mark-up below.
 
    `<example>I am mark-up.</example>`
 
@@ -417,11 +417,26 @@ Once you navigate into the folder that contains your cloned repository, you can 
 
 ### `git pull`
 
-   This is a command you should run every time you begin work. This specific command fetches the most recently updated files from the remote repository online and copies the newest changes into your computer. If you overwrite specific portions of text that were edited since you last worked, you will run into big problems. Always always always run a `git pull` first thing! 
+   This is a command you should run every time you begin work. This specific command fetches the most recently updated files from the remote repository online and copies the newest changes into your computer. If you overwrite specific portions of text that were edited since you last worked, you will run into big problems. Always *always* **always** run a `git pull` first thing! 
 
    Additionally, always run the command before you push any files, just to be safe. It pays to make sure that your files are constantly the most updated version before you push any of your own work. We will probably be working in separate files, so overwrite issues should not hinder us.
 
 ### `git add`
+
+   `git add` is the first step in uploading your work to the remote repository. To do this, you must be in your local copy of the repository, so the computer can grab all the files you changed in the correct place and prepare them for the commit. There are ways to specify which files you want to add and which you want to discard, but the easiest way to commit your files is to simply write `git add .`. Here, the `.` signifies "all my files that have been changed," and in writing that, your computer will automatically fetch and merge any local files that you have edited since you last interacted with the remote repository.
+
+### `git commit`
+
+   `git commit` is phase two of the file upload, and it is the time in which you write a "commit message" for your file revisions. That is, you will write a short, meaningful message alongside this command, and it looks like this:
+
+`git commit -m "adding meeting minutes from January 1922"`
+
+   After you type `git commit` you follow it with a dash and m, followed by one space, then your commit message in double quotation marks. If this format is not followed precisely, the command line will abort your command and you will have to try again. The commit message can be especially important by virtue of the fact that GitHub is a version control software. That is, unlike Google Drive or similar collaborative remote working sites, GitHub allows developers to both view and interact with their commit history. If, at one point, we realize that we have included a fatal error in our mark-up and we want to revert our files to how they were before that commit, we can do that with GitHub *no matter how far back the revision took place.* The reason commit messages are so important is because those are the markers that immediately distinguish different commits. If we want to find a specific commit from some point in time, hopefully the message will point us in the right direction!
+
+### `git push`
+
+  If you've made it this far without error, all it takes is a simple `git push` to finalize your commit and send the changed files into the remote repository! Yay! You made a commit!
+
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
