@@ -67,14 +67,14 @@ To begin, we should talk about the TEI and how it is used for this project to he
    For example, in our Lega minutes, every single person's name is tagged with the same exact tag-name, `<persName>`, for "person's name." In doing this, we group together any time anyone's name is used, which, as you can imagine, can be very helpful for a number of reasons. But, if everyone's name is contained by the same exact tag, how can we tell if one specific person is mentioned? We do that with the help of attributes. See our example below from the minutes on how attributes look and how we use them to develop our mark-up:
 
    ```
-   <persName ref="#mf">Muzio Frediani</persName>
+   <persName ref="#fredianim">Muzio Frediani</persName>
   
-   <persName ref="#ms">Michele Simonetti</persName>
+   <persName ref="#simonettim">Michele Simonetti</persName>
    ```
 
-   Notice that, after the name of the element, `persName`, there is exactly one space character, **then the attribute @ref** (which stands for "reference"), whose value is the initials of the person whose name is contained by the start and end-tag. The attribute *value* (here, the respective initials preceded by a hashtag) **must always be contained by quotation marks**. As was the case with proper nesting, *this is an XML well-formedness principle and **cannot** be ignored*. 
+   Notice that, after the name of the element, `persName`, there is exactly one space character, **then the attribute @ref** (which stands for "reference"), whose value is the full last name and first initial of the person whose name is contained by the start and end-tag. The attribute *value* (here, the respective initials preceded by a hashtag) **must always be contained by quotation marks**. As was the case with proper nesting, *this is an XML well-formedness principle and **cannot** be ignored*. 
 
-   In XML, one can use as many attributes as he or she would like to supplement the element name with additional information on the element itself, but know that there must always be exactly one space character between the end of one key-value pair (delineated by the second pair of quotation marks) and the beginning of the next one. Here is an example to illustrate what multiple attributes look like when attached to an element:
+   In XML, one can use as many attributes as he or she would like to supplement the element name with additional information on the element itself, but know that it's best practice to always be exactly one space character between the end of one key-value pair (delineated by the second pair of quotation marks) and the beginning of the next one. Placing more spaces won't raise a wellformedness error -- that is, your green square won't go from green to red if you insert multiple spaces -- but consistency is the greatest friend of a digital humanist. Here is an example to illustrate what multiple attributes look like when attached to an element:
 
    `<sentence>Yesterday, I <verb type="active" pers="1">walked</verb> to the park then Jamie and I <verb type="active" pers="2">played</verb> four-square.</sentence> `
 
@@ -93,7 +93,6 @@ To begin, we should talk about the TEI and how it is used for this project to he
   * Places where [new pages](#new-pages) begin
   * [The end of every single line](#line-breaks) where it appears in the manuscript
   * Strings of text with a [strikethrough](#strikethroughs) 
-  * Text written in the [margins](#margins) of the manuscript page
   * Any time that member names appear in a [list or sequence](#lists) (whether they are being noted as absent, put on a committee, recognized as an officer, or announced as an applicant) 
   * The [formulaic ending](#the-end-of-meeting-blurb) to each meeting log
   
@@ -139,18 +138,6 @@ all’assemblea e viene aprovato Come e Scritto.<lb/>
 
    Here, we use the `<del>` element, which stands for "deletion" and a @rend attribute that stands for rendering. You can probably guess what the attribute value means. The sum of these three components result in a descriptive element that tells us exactly what was "deleted" from the text and how we know that. This is a quintessential example of descriptive mark-up. These moments are easy to find once they are imported into XML from Google Drive by virtue of the formatting we already performed on them.
 
-## Margins
-
-   Another great example of truly descriptive mark-up is the tagging we do to identify writing that is written in on a margin of the line, away from the rest of the text. Similar to the strikethrough, we are surrounding any text that appears in a margin as the following:
-
-   [marg]Incasso[marg] Tasso Mortuaria $8.00
-
-   We will render it in our code like this:
-
-   `<add place="margin">Incasso</add> Tasso Mortuaria $8.00`
-
-   As was the case with `<del>`, this element very effectively describes to the computer that the original writing had *added* supplemental text in the *margin* of the original page, and we will do something interesting to it later. 
-
 ## Lists
 
    There are specific moments in which the element `<list>` in particular can be kind of confusing, so let's start with something that will help conceptualize some of the convolution attached to it.
@@ -169,14 +156,16 @@ all’assemblea e viene aprovato Come e Scritto.<lb/>
     * Gatorade
     * Seven-up
    
-   In this model, not only do we have one list with all our groceries on it, we actually have nested lists as well, each smaller one technically contained by an "item" in the large list. Our first list only has three items -- dairy, frozen foods, and drinks, but each of those contains its own list of items specific to that section. The Lega minutes are formatted like this sometimes, with members clumped together on a subcommittee or curatori who share a job title. There are two examples of lists we will see in our file below, the first is a straightforward list of two applicants to the Lega, and the second is a list of absentees, some of whom are grouped together according to officer title. In TEI, we will wrap every list in its entirety with a `<list>` element, and each individual entry will get its own `<item>` element. When lists begin to nest, they will be treated as their own lists who add up to a single entry in the larger list. Look at the examples below.
+   In this model, not only do we have one list with all our groceries on it, we actually have nested lists as well, each smaller one technically contained by an "item" in the large list. Our first list only has three items -- dairy, frozen foods, and drinks, but each of those contains its own list of items specific to that section. The Lega minutes are formatted like this sometimes, with members clumped together on a subcommittee or curatori who share a job title. There are two examples of lists we will see in our file below, the first is a straightforward list of two applicants to the Lega, and the second is a list of absentees, some of whom are grouped together according to officer title. In TEI, we will wrap every list in its entirety with a `<list>` element, and each individual entry will get its own `<item>` element. When lists begin to nest, they will be treated as their own lists who add up to a single entry in the larger list. 
 
-`<list type="applicants"><item><persName ref="#rm">Romeo <surname>Maffei</surname><persName></item> e <item><persName
-ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
+   When we tag `<list>` elements, we will also wrap the full phrase that contextualizes the list itself. Any part of the text that falls into the list that does not constitute an actual item in the list will be wrapped as a `<note>` element. There are small examples of what we mean below.
+
+`<list type="applicants"><item><persName ref="#maffeir">Romeo <surname>Maffei</surname><persName></item> e <item><persName
+ref="#danesiv">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
 ```
 <list type="absent">
-   <item><roleName type="officer">a Curatori</roleName>
+   <item><note>a Curatori</note>
      <list>
        <item><persName ref="#silvionec">Carlo <surname>Silvione</surname></persName></item><lb/>
        <item><persName ref="#bertonie">Eugenio <surname>Bertoni</surname></persName></item>
@@ -186,24 +175,21 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 </list>
 ```
 
-   **Note**: In addition to wrapping every person's name (and their title, whether it be fratello, presidente, etc.) in a `<persName>` element, we are also wrapping every last name in a `<surname>` element at least temporarily, so we can organize by last name more easily later on.
-
-
    The first example is structurally much more straightforward. Reading this from the inside out, we have to individuals who are wrapped by their own `<persName>` elements, and whose @ref value is equal to their initials led by a pound sign. Each one of those `<persName>` elements comprises exactly 1 `<item>` in the `<list>` that has the @type value of "applicants." Notice how the elements all nest perfectly; If one element is started inside another (like "item" inside "list"), then it **must** also end inside it as well.
 
    The second example is a tricker one, but it is structured very similarly to the grocery list example from above. This was taken from a meeting in which these members were all absent, and they are all listed as curatori as well. Being that the job description is a term that applies to all three of them, they are most immediately a list of 3 curatori, then a list of absentees. If there were also two ufficiali sanitari who were absent and they also preceded that mini-list with their job title, as well as the Guardia sala, it could look like this:
 
 ```
-<list type="absent">
-   <item><persName ref="#fontanaa">Guardia Sala name here</persName></item><lb/>
-   <item><roleName type="officer">a Curatori</roleName>
+<list type="absent"><note>Si passo all appello nominale che risultavano gli seguenti ufficiali</note>
+   <item><persName ref="#fontanaa">Angelo Fontana</persName></item><lb/>
+   <item><note>a Curatori</note>
      <list>
        <item><persName ref="#silvionec">Carlo <surname>Silvione</surname></persName></item><lb/>
        <item><persName ref="#bertnoie">Eugenio <surname>Bertoni</surname></persName></item>
        <item><persName ref="#marsilia">Abramo <surname>Marsili</surname></persName></item>
      </list>
    </item>
-   <item><roleName type="officer">Ufficiali Sanitari</roleName>
+   <item><note>Ufficiali Sanitari</note>
      <list>
        <item><persName ref="#lastNamef">Member name here</persName></item><lb/>
        <item><persName ref="#lastNamef">Member name here</persName></item>
@@ -211,6 +197,8 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 ``` 
 
    Notice the large list is 3 items (which you can see by the indentation), and two of those items have their own lists nested completely within the item itself. 
+
+   There are also meetings in which an officer accrues too many consecutive unexcused absences to retain his position. In cases like that, we attach an attribute value of `@type="scaduto"` to their `persName` element. In tracking this, we can identify who is relieved of an officer position, and when exactly it takes place. 
 
    A quick word on the formatting -- we reformatted this list to make the hierarchies more visible, but this is not quite how the lists will be automatically reformatted by XML. The concepts will still be the same, but the final product may look different in the program. 
 
@@ -223,7 +211,7 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
             alle Ore 11:20 PM. dichiarava Sciolta la<lb/>
             Seduta<lb/>
             Il Presidente Il Segretario<lb/>
-            <signed>M Frediani</signed> <signed>M Simonetti</signed></closer>
+            <signed>M Frediani</signed> <signed>M Simonetti</signed></closer><lb/>
 ```
 
    A few things here... First of all, notice that each line is terminated (as it appears in the manuscript) with an `<lb/>` element. Second, The signatures at the very end of the minute log for that respective meeting are wrapped inside `<signed>` tags. Third, the whole phrase, from the "Non essendo altro da fare" until the end of the last signature is wrapped in the `<closer>` element. This is invariable in the meeting minutes.
@@ -249,7 +237,7 @@ ref="#vd">Vergilio<lb/> <surname>Danesi</surname></item></persName></list>`
 
    In both examples, the name of their office or position in the society is considered part of their name. **All articles are included in this, even articulated ones**, at least for now. That is a coding decision that was made earlier on for consistency's sake, because it was agreed that either all or none of the articles should be included in the name. If this convention is a point of contention, we can have subsequent discussion on whether or not to include the article/role name in the `<persName>` element. 
 
-   In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the person's entire last name followed by their first initial, preceded entirely by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, check to see if it's a member who shares both a last name and first initial with another member (we have at least a handful of those). If none of those are the problem, then it's a member whose information I have not yet entered into a separate file, and I will need to do so to remove the error message.
+   In every single instance of `<persName>`, **the system also requires a @ref attribute with a value that is exactly the person's entire last name followed by their first initial, preceded entirely by a pound sign**. If this convention is not followed exactly, you will receive an error message, at which point it's an easy fix. If you do that 100% correctly and still get an error message, check to see if it's a member who shares both a last name and first initial with another member (we have at least a handful of those). In those cases, their ID will be their full last name followed by the fewest number of letters possible to achieve a unique ID marker. For instance, Guido and Giovani Giuntoli have IDs of #giuntoligu and #giuntoligi, respectively. When you begin to type the attribute value, a list of all recorded names in the minutes will appear. If there is no ID that seems like it matches the person in question, his name may need to be added into the master list.
 
 ## Tagging roles
 
@@ -262,7 +250,7 @@ In an instance in which a person is mentioned for having done something, but the
 
 `<rs ref="#fredianim">Il Presidente</rs> Ordino la lettura Processo`
 
-   In both examples, Muzio Frediani is being referenced, and he is associated to the `<rs>` element by the @ref attribute whose value contains his last name and first initial. Being that Italian is a pro-drop language, the former example is something that is sometimes seen, although the second example is more common. In every single case, you will know exactly who is being referenced. All things be told, this element may account for 5% of all instances in which we tag a person in the text; `<persName>` is much much more common.
+   In both examples, Muzio Frediani is being referenced, and he is associated to the `<rs>` element by the @ref attribute whose value contains his last name and first initial. Being that Italian is a pro-drop language, the former example is something that is sometimes seen, although the second example is more common. In every single case, you will know exactly who is being referenced. All things be told, this element may account for 2% of all instances in which we tag a person in the text; `<persName>` is much much more common.
 
 There may also be cases in which the `<rs>` is used to reference a group, almost always the Lega. See [below](#tagging-interactions) for further explanation.
 
@@ -291,7 +279,7 @@ Con Promessa di aderire a Rapresentare<lb/>
 
    * [Proposals](#proposals)
    * [Monetary compensation](#monetary-compensation)
-   * [Delegation of tasks or committee formations](#delegation-of-tasks-or-committee-formations)
+   * [Donations from members to the Lega or from the Lega to other groups] (#donations)
    * [Inter-organizational interactions](#inter-organizational-interactions)
 
    Each of these interactions has a prototypical format, and they have little structural variation in the minutes (thanks to the formulaic writing style of those who take minutes). Most of the interactions we log are directional, with the soft-exception being proposals, for reasons we will discuss in more length below.
@@ -319,43 +307,22 @@ Generale la Proposta viene<lb/> Approvata Ad una Animita.</seg>
 
    ## Monetary compensation
 
-   This interaction can be very cleanly defined as a directional one, because it involves money being transferred from one party to another. Considering that we consider directional interactions to comprise a "source" and a "target," we will name the party who gives the money as the "source" and the party who receives the money as the "target." Naturally, the Lega will likely be the exclusive "source" in this interaction. An interest in this interaction is to whom the Lega has given its money in the organization, to whom its given the most money, and to whom its given the most frequently (if anyone). Being that money is often given to members without explicitly saying "from the Lega," **the "source" in this interaction will always be inferred unless another party gives monetary compensation for some reason**. This interaction does not appear too frequently, and in every instance thus far the Lega has been the exclusive source party. This is an example of a monetary compensation interaction, which deals with members being too sick to work (the most common example):
+   This interaction can be very cleanly defined as a directional one, because it involves money being transferred from one party to another. Being that there are multiple forms of interactions that deal with a transfer of money, we need to specify that the interaction in question is for a wellness subsidy. For that reason, you'll see in our example below that we also add a `@subtype` value of "sick" into the `<seg>` element (once you add the `@subtype` in the element itself, you'll be given a small word bank with other possible choices, which we will cover below).
+
+   Considering that we consider directional interactions to comprise a "source" and a "target," we will name the party who gives the money as the "source" and the party who receives the money as the "target." Naturally, the Lega will likely be the exclusive "source" in this interaction. An interest in this interaction is to whom the Lega has given its money in the organization, to whom its given the most money, and to whom its given the most frequently (if anyone). Being that money is often given to members without explicitly saying "from the Lega," **the "source" in this interaction will always be inferred unless another party gives monetary compensation for some reason**. This is an example of a monetary compensation interaction, which deals with members being too sick to work (the most common example):
 
 ```
-<seg type="comp"><persName ref="#giangranedif" role="source">F.
+<seg type="comp" subtype="sick"><persName ref="#giangranedif" role="source">F.
 <surname>Giangranedi</surname></persName> Nove giorni di Malatea 
 <num type="monetary" value="9">$9.00</num></seg>
 ```
 
    Here, the "comp" `<seg>` element will denote the transfer of funds from the Lega to a member. F. Giangranedi, as the recipient of the money, is labelled as the "target" of the interaction. Being that we want to count instances and also total funds given to individuals, we also tag the amount transferred to the target -- here, $9. The number itself will be wrapped in a `<num>` tag that is always given two values, @type and @value. The former will always have a value of "monetary" and the latter will be a value that matches the amount of money transferred (e.g. if a member is given $15.50, the @value="15.5").
 
-   **As of now, there is no other context in which the discussion of funds interests us. If account totals are given or something of the like, there is no need to tag it unless we deem so at a later point.**
+## Donations
 
-## Delegation of tasks or committee formations
-
-   This is a type of interaction that also fits well into the category of directional interactions, and (as you can guess) the person who most often delegates tasks to members of the Lega (if not always) is the sitting president. With delegations, there is a new attribute we will attach to the `<seg>` attribute, the @subtype. Being that there are two distinct flavors of delegation that we will look at, the @subtype comes in handy when we want to isolate one type of delegation from another. In this way, we can look at all delegations at once, or one set at a time. 
-
-   The two values the computer will accept of @subtype are "task" or "committee." Below is an example of delegation of a committee, a scenario in which the president ostensibly fields the committee himself:
-
-```
-<seg type="delegation" subtype="committee"><rs ref="#fredianim" role="source">Il
-Presidente</rs>Scelse un Comitato<lb/> di Ivesticazione per dare la Festa<lb/>Campestre<lb/>                  <list type="committee" subtype="festaCampestre">
-<item><persName ref="#marsilia" role="target">
-Abramo<surname>Marsili</surname></persName></item>
-<lb/>
-<item><persName ref="#lunardicil" role="target">Lorenzo
-<surname>Lunardici</surname></persName></item>
-<lb/>
-<item><persName ref="#pasquinellis" role="target">Santino Pasquinelli</persName></item>
-<lb/>
-<item><persName ref="#maffeis" role="target">Stefano
-<surname>Maffei</surname></persName></item>
-</list><lb/>E di Raportare alla Prossima Seduta<lb/> il Loro
-Operato</seg>
-```
-
-   In this example, recall the discussion on [lists](#lists). This is an example of a simple list, one that only consists of a single-tiered, unordered arrangement of participants. It is worth saying that this specific type of interaction is decidedly rare, and in the event that it does not prove to be a more significant contributor to our data set, it will soon be removed from consideration in our network analysis, especially considering the only occurrences all predictably share a source party. 
-
+   There are two types of donations that interest us -- those that are given by individuals (typically to the Lega for a group fund) or donations from the Lega to another organization. The former receives a `@subtype` value of "donation" and the latter a value of "charity." Otherwise, they are structured similarly to the wellness subsidy tag we just discussed. **Be careful here**: there is oftentimes an explicitly stated source in these elements, so a `<persName>` element with a `@role` value of "source" will likely be necessary.
+   
 ## Inter-organizational interactions
 
    Interactions between the Lega and other groups either in Pittsburgh or Italy are all catalogued in a straightforward way. Any time that a group reaches out to the Lega or vice versa, it's always an invitation, an act of charity, or a friendly gesture, and in all of those cases the interaction is directional. That is, one group invites another to an outing; donates money, time or service; or executes some other benevolent act. The group that initiates contact or performs the action is therefore the "source," while the group that receives the action is the "target." Below is one example of how this looks in the code:
@@ -409,7 +376,52 @@ ballo 25 giugno 1919 - Nella Sala da Ballo</seg>
 
 While it may be tempting to bypass this interface entirely and either copy and paste into Microsoft Word or work directly in the GitHub remote files, **it's imperative that you do not do either of those things**. I would be happy to help tease out any problems and confusion you're experiencing, but it requires the proper use of the interfaces optimized for this type of project development. 
 
+## A quick start on the Command Line
+
+   Once you download Git Bash and your terminal is operational, you are free to interact with the remote repository through processes we call *pushing* and *pulling*. These concepts will be explained in greater depth in person, but below are some simple steps for your reference as refreshers in the event you need one.
+
+   First, please make sure that when your repository is cloned (or duplicated on your local machine), it is in an easily accessible location for you. We can do this in person, but always remember where you store your project files on your computer.
+
+   Git Bash supports an array of commands to be used in navigating and processing files on your machine, but we can water them down to a small handful:
+
+   * `pwd`
    
+   This command means "print working directory" ill reveal to you where exactly you fall in the hierarchy of your computer. When you first open your Git Bash and run this command, you will get a string that looks like this:
+
+   C/Users/zacenick
+
+   As is the case with `<oXygen/>`, your computer understands hierarchies. It begins at the "root" of your computer, here seen as C. As we navigate down the tree, Users is the next step down, followed by (my name) zacenick. Depending on where you are in your computer, this string will adjust accordingly when you launch that command.
+
+   * `ls`
+
+   This command means "list series" and it shows you in the command window all the files, folders, and media that are in the same location as you. If you ran ls in your Documents folder, for example, the computer would fetch and present every document's name for you.
+
+   * `cd`
+
+   `cd` means "change directory" is how you move from one location to another. Looking back at the first example, I run an ls to see what is present in my current location immediately after opening my Command Line, and I get the following results:
+
+```
+Applications		Downloads		Pictures
+CytoscapeConfiguration	Library			Public
+Desktop			Movies			authorized_keys
+Documents		Music
+```
+
+I personally save all my DH repositories right on my Desktop (It's one area I try to keep especially free of clutter), so to navigate to Desktop, I would write `cd Desktop` into my command line and hit Enter. Doing that will land you into your Desktop. Run a `pwd` to make sure!
+
+Once you navigate into the folder that contains your cloned repository, you can then use git commands to interact with the remote version online and begin working!
+
+## Git commands
+
+   There are four chief git commands that you can use to effectively work without knowing much else -- `git pull`, `git add`, `git commit`, and `git push`. and they are explained in more depth below.
+
+### `git pull`
+
+   This is a command you should run every time you begin work. This specific command fetches the most recently updated files from the remote repository online and copies the newest changes into your computer. If you overwrite specific portions of text that were edited since you last worked, you will run into big problems. Always always always run a `git pull` first thing! 
+
+   Additionally, always run the command before you push any files, just to be safe. It pays to make sure that your files are constantly the most updated version before you push any of your own work. We will probably be working in separate files, so overwrite issues should not hinder us.
+
+### `git add`
 
  #### footnote : The analogy used here was taken directly from [XML introductory literature](http://dh.obdurodon.org/what-is-xml.xhtml) on the obdurodon webpage, hosted by Dr. David Birnbaum of the Slavic department at the University of Pittsburgh.
 #### Thank you to both Elisa Beshero-Bondar (@ebeshero) and David Birnbaum (@djbpitt) for their consultation regarding the content on this wiki page.
